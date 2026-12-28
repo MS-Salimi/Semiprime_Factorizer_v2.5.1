@@ -1,4 +1,23 @@
 # Semiprime Factorizer (v2.5.1)
+<p align="center">
+  <a href="https://github.com/MS-Salimi/Semiprime_Factorizer_v2.5.1/releases/latest">
+    <img src="https://img.shields.io/github/v/release/MS-Salimi/Semiprime_Factorizer_v2.5.1?style=flat-square&color=2563eb&label=Latest%20Release" alt="Latest Release">
+  </a>
+  <a href="https://github.com/MS-Salimi/Semiprime_Factorizer_v2.5.1/releases">
+    <img src="https://img.shields.io/github/downloads/MS-Salimi/Semiprime_Factorizer_v2.5.1/total?style=flat-square&color=16a34a&label=Downloads" alt="Total Downloads">
+  </a>
+  <a href="https://github.com/MS-Salimi/Semiprime_Factorizer_v2.5.1/actions/workflows/build-windows-exe.yml">
+    <img src="https://github.com/MS-Salimi/Semiprime_Factorizer_v2.5.1/actions/workflows/build-windows-exe.yml/badge.svg" alt="Build Semiprime Factorizer EXE">
+  </a>
+  <img src="https://img.shields.io/badge/Platform-Windows%20x64-0078D6?style=flat-square" alt="Windows x64">
+  <img src="https://img.shields.io/badge/Built%20with-Rust%20%2B%20egui-dea584?style=flat-square&logo=rust&logoColor=white" alt="Rust + egui">
+</p>
+
+<p align="center">
+  <a href="https://github.com/MS-Salimi/Semiprime_Factorizer_v2.5.1/releases/latest/download/Semiprime.Factorizer.exe">
+    <img src="https://img.shields.io/badge/Download_Latest-Semiprime_Factorizer.exe-16a34a?style=for-the-badge&logo=github&logoColor=white" alt="Download Semiprime Factorizer.exe">
+  </a>
+</p>
 
 A standalone, multi-threaded Windows x64 application developed in pure Rust by **MS_Salimi** (Build Date: **2026-12-28**). Given a composite semiprime $x = m \times n$ ($m \le n$) of arbitrary decimal length, **Semiprime Factorizer** progressively constrains both the valid digit lengths $(d_m, d_n)$ and the admissible base-10 digits at every positional column, then resolves the exact prime factors through a hybrid native-128-bit and arbitrary-precision computational pipeline.
 
