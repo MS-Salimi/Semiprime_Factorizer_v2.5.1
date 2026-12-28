@@ -1,0 +1,48 @@
+// =============================================================================
+// File:            assets/app.rc
+// Purpose:         Windows Resource Script embedding the custom 3D icon
+//                  (Prism_2rays_3D.ico) and full Windows Properties VERSIONINFO
+//                  metadata (developer MS_Salimi, build date 2026-12-28,
+//                  version 2.5.1, executable name Semiprime Factorizer.exe).
+// Structure:       1. Application icon resource declaration (Resource ID 1).
+//                  2. Standard VERSIONINFO block with numeric flags requiring
+//                     no external Windows SDK header includes.
+// Required Inputs: assets/Prism_2rays_3D.ico compiled via rc.exe or windres.exe
+//                  invoked automatically by build.rs.
+// Final Output:    Compiled binary resource linked into Semiprime Factorizer.exe
+//                  for Windows Explorer icon display and File Properties details.
+// =============================================================================
+
+1 ICON "Prism_2rays_3D.ico"
+
+1 VERSIONINFO
+FILEVERSION 2,5,1,0
+PRODUCTVERSION 2,5,1,0
+FILEFLAGSMASK 0x3fL
+FILEFLAGS 0x0L
+FILEOS 0x40004L
+FILETYPE 0x1L
+FILESUBTYPE 0x0L
+BEGIN
+    BLOCK "StringFileInfo"
+    BEGIN
+        BLOCK "040904b0"
+        BEGIN
+            VALUE "Author", "MS_Salimi"
+            VALUE "BuildDate", "2026-12-28"
+            VALUE "Comments", "Build Date: 2026-12-28 | Developer: MS_Salimi | v2.5.1 Dual-Layer Pure Rust (Montgomery u128 + 5-Tier ECM + Tuned 65d SIQS)"
+            VALUE "CompanyName", "MS_Salimi"
+            VALUE "FileDescription", "Semiprime Factorizer v2.5.1 (Montgomery u128 + 5-Tier ECM + Tuned 65-Digit SIQS)"
+            VALUE "FileVersion", "2.5.1.0"
+            VALUE "InternalName", "Semiprime Factorizer"
+            VALUE "LegalCopyright", "Copyright (c) 2026 MS_Salimi (Build 2026-12-28)"
+            VALUE "OriginalFilename", "Semiprime Factorizer.exe"
+            VALUE "ProductName", "Semiprime Factorizer"
+            VALUE "ProductVersion", "2.5.1"
+        END
+    END
+    BLOCK "VarFileInfo"
+    BEGIN
+        VALUE "Translation", 0x409, 1200
+    END
+END
