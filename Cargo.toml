@@ -1,0 +1,43 @@
+# ==============================================================================
+# File:            Cargo.toml
+# Purpose:         Rust package manifest and dependency specification for
+#                  Semiprime Factorizer v2.5.1 (Dual-Layer Pure-Rust Desktop
+#                  and CLI Factorization Suite with 5-Tier ECM and 65-Digit SIQS).
+# Structure:       1. [package] metadata (name, version 2.5.1, author MS_Salimi,
+#                     Rust 2021 edition, build script hook).
+#                  2. [[bin]] executable target compiled and staged as
+#                     `Semiprime Factorizer.exe` by the release workflow.
+#                  3. [dependencies] pure-Rust GUI (eframe/egui_extras) and
+#                     arbitrary-precision arithmetic (num-bigint/traits/integer).
+#                  4. [profile.release] aggressive LTO and symbol stripping.
+# Required Inputs: Rust toolchain (rustc & cargo >= 1.78), source modules under
+#                  src/, icon/resource assets under assets/, and build.rs.
+# Final Output:    Directs Cargo to compile a self-contained Windows executable
+#                  staged as `Semiprime Factorizer.exe` with zero C/GMP tools.
+# ==============================================================================
+
+[package]
+name = "semiprime_factorizer"
+version = "2.5.1"
+edition = "2021"
+authors = ["MS_Salimi"]
+description = "Dual-layer pure-Rust k-digit semiprime factorizer (v2.5.1) featuring 128-bit Montgomery arithmetic, Base-10 Hensel lifting, 5-tier parallel ECM, and tuned 65-digit parallel SIQS."
+license = "MIT"
+build = "build.rs"
+
+[[bin]]
+name = "semiprime_factorizer"
+path = "src/main.rs"
+
+[dependencies]
+eframe = { version = "=0.29.1", default-features = true }
+egui_extras = "=0.29.1"
+num-bigint = "0.4"
+num-traits = "0.2"
+num-integer = "0.1"
+
+[profile.release]
+opt-level = 3
+lto = "fat"
+codegen-units = 1
+strip = "symbols"
