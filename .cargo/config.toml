@@ -1,0 +1,12 @@
+# ==============================================================================
+# File:            .cargo/config.toml
+# Purpose:         Target-specific Cargo compiler flags enabling static linkage
+#                  of the Microsoft C Runtime (CRT) for Semiprime Factorizer.
+# Structure:       Single target override block for x86_64-pc-windows-msvc.
+# Required Inputs: Cargo build targeting x86_64-pc-windows-msvc.
+# Final Output:    Guarantees `Semiprime Factorizer.exe` executes on any 64-bit
+#                  Windows 10/11 system without external VC++ Redistributables.
+# ==============================================================================
+
+[target.x86_64-pc-windows-msvc]
+rustflags = ["-C", "target-feature=+crt-static"]
